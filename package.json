@@ -1,0 +1,25 @@
+{
+  "name": "notion-cli-toolkit",
+  "version": "1.0.0",
+  "description": "CLI toolkit for integrating terminal, LLM, and Notion",
+  "main": "scripts/create-page.js",
+  "scripts": {
+    "create-page": "node scripts/create-page.js"
+  },
+  "keywords": [
+    "notion",
+    "cli",
+    "markdown",
+    "llm",
+    "automation"
+  ],
+  "author": "KB Kim",
+  "license": "MIT",
+  "dependencies": {
+    "@notionhq/client": "^2.2.15",
+    "@tryfabric/martian": "^1.2.4"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
