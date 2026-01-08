@@ -148,6 +148,80 @@ echo "## Attendees\n- Alice\n- Bob\n\n## Action Items\n- [ ] Task 1" | \
 
 ---
 
+## 🤖 Claude Code Integration (Notion Agent)
+
+This toolkit becomes a **Notion Agent** when combined with Claude Code!
+
+### How It Works
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│  1. User: "Upload this to Notion"                           │
+└─────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────┐
+│  2. Claude Code (AI)                                        │
+│     - Understands request                                   │
+│     - Generates content                                     │
+│     - Creates bash command                                  │
+└─────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────┐
+│  3. Bash Tool (runs on your computer)                       │
+│                                                             │
+│     cat content.md | node create-page.js "Title"            │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────┐
+│  4. This Script (local)                                     │
+│     - Receives content (stdin)                              │
+│     - Calls Notion API                                      │
+│     - Creates page                                          │
+└─────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────┐
+│  5. Notion Server                                           │
+│     - Processes API request                                 │
+│     - Creates page                                          │
+│     - Returns URL                                           │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Why This Is an "Agent"
+
+| Component | Role |
+|-----------|------|
+| **Claude Code** | Brain (decision, content generation) |
+| **Bash Tool** | Hands (command execution) |
+| **This Script** | Tool (Notion API connection) |
+| **Notion API** | Destination |
+
+> **Agent Definition**: AI using tools to perform tasks on behalf of users.
+
+### Benefits
+
+1. **Security**: API keys stay on your local machine
+2. **Intelligence**: AI generates and formats content
+3. **Automation**: Simple script + AI = powerful workflow
+
+### Setup for Claude Code
+
+Add to your `~/.claude/CLAUDE.md`:
+
+```markdown
+## Notion Integration
+
+### Upload to Notion
+\`\`\`bash
+cat content.md | node /path/to/scripts/create-page.js "Title"
+\`\`\`
+```
+
+Now Claude Code can upload anything to your Notion workspace!
+
+---
+
 ## 🛠️ Configuration
 
 All configuration is done via environment variables in your `.env` file:
